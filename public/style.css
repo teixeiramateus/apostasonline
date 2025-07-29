@@ -1,0 +1,140 @@
+:root {
+  --green: #027B5B;
+  --yellow: #F9DC1C;
+  --white: #FFFFFF;
+  --darkbg: #1e1e1e;
+  --text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--darkbg);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+header {
+  background: var(--green);
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.saldo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+}
+
+.saldo {
+  background: var(--darkbg);
+  padding: 6px 12px;
+  border: 2px solid var(--white);
+  font-weight: bold;
+}
+
+.modificarSaldo {
+  background: var(--yellow);
+  color: var(--darkbg);
+  padding: 6px 14px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.perfil-menu {
+  position: relative;
+}
+
+.perfil {
+  width: 40px;
+  height: 40px;
+  background: var(--white);
+  color: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background-color: var(--white);
+  display: none;
+  min-width: 150px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: var(--darkbg);
+  font-weight: bold;
+}
+
+.dropdown a:hover {
+  background-color: #f2f2f2;
+}
+
+main {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 1000px;
+  background: var(--darkbg);
+  border: 2px solid var(--green);
+  padding: 60px 20px;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.criarAposta {
+  background: var(--yellow);
+  color: var(--darkbg);
+  border: none;
+  padding: 12px 40px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background .2s;
+  text-decoration: none;
+}
+
+.criarAposta:hover {
+  background: #e5c117;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
