@@ -195,3 +195,56 @@ main {
   text-decoration: none;
   font-weight: bold;
 }
+.jogos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.Card-jogos {
+  background: var(--darkbg);
+  border: 2px solid var(--green);
+  padding: 20px;
+  text-align: left;
+}
+
+.Card-jogos .times {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.Card-jogos .times small {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--yellow);
+}
+
+.odds {
+  display: flex;
+  gap: 10px;
+}
+
+.odds button {
+  background: var(--yellow);
+  color: var(--darkbg);
+  border: none;
+  padding: 8px 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.odds button:hover,
+.odds button.selected {
+  background: #154800;
+  color: var(--white);
+}
+
+.enviar {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+}
+
