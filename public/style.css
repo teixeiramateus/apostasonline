@@ -138,3 +138,60 @@ main {
   flex-wrap: wrap;
   justify-content: center;
 }
+.login-box {
+  background-color: #2c2c2c;
+  padding: 40px;
+  border: 2px solid var(--green);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.login-box label {
+  font-weight: bold;
+  color: var(--text);
+}
+
+.login-box input {
+  padding: 10px;
+  background-color: #777;
+  border: none;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.login-box button {
+  margin-top: 10px;
+  background-color: var(--green);
+  color: var(--white);
+  border: 2px solid black;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-box button:hover {
+  background-color: #026349;
+}
+
+.signup-link {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.signup-link a {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: bold;
+}
