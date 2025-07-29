@@ -131,3 +131,10 @@ main {
 .criarAposta:hover {
   background: #e5c117;
 }
+
+.admin-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
