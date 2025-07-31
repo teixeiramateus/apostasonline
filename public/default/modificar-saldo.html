@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimentar Saldo</title>
+  <link rel="stylesheet" href="../style.css"  />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="../images/image-removebg-preview.png" alt="Logo da Casa de Apostas"/>
+    </div>
+
+    <div class="saldo-container">
+      <span>Saldo:</span>
+      <div class="saldo">R$0,00</div>
+      <a href="modificar-saldo.html" class="modificarSaldo">Modificar Saldo</a>
+    </div>
+
+    <div class="perfil-menu">
+      <div class="perfil" onclick="toggleMenu()">D</div>
+      <div class="dropdown" id="menuPerfil">
+        <a href="../login.html">Sair da conta</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="movimentar-box">
+      <h2>Movimentar Saldo</h2>
+
+      <label>Selecione a operação:</label>
+      <div class="operacoes">
+        <label><input type="radio" name="operacao" value="sacar"> Sacar</label>
+        <label><input type="radio" name="operacao" value="depositar" checked> Depositar</label>
+      </div>
+
+      <p>Saldo atual: <strong>R$ 0,00</strong></p>
+
+      <label for="valor">Informe quanto deseja sacar/depositar:</label>
+      <input type="number" id="valor" placeholder="Digite o valor" />
+
+      <button class="movimentar-btn">Movimentar</button>
+    </div>
+  </main>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menuPerfil');
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
