@@ -27,5 +27,8 @@ const removerSaldo=( saldo, valor) => {
   const saldoFinal=saldo-valor
   return saldoFinal;
 }
-
+const adicionarSaldo=(saldo, valor) => {
+  const saldoFinal=saldo+valor
+  return saldoFinal
+}
 
