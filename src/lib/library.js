@@ -90,3 +90,43 @@ function gerarRelatorioUsuario(acoes) {
 
   return relatorio;
 }
+const salvarAposta = (descricao, valor) => {
+  const apostas = JSON.parse(localStorage.getItem("apostas")) || [];
+
+  apostas.push({
+    descricao,
+    valor,
+    data: new Date().toLocaleString("pt-BR")
+  });
+
+  localStorage.setItem("apostas", JSON.stringify(apostas));
+};
+const exibirApostas = (containerId) => {
+  const container = document.getElementById(containerId);
+  const apostas = JSON.parse(localStorage.getItem("apostas")) || [];
+
+  if (!container) return;
+
+  if (apostas.length === 0) {
+    container.innerHTML = "<p>Nenhuma aposta registrada ainda.</p>";
+    return;
+  }
+
+  const lista = document.createElement("ul");
+  lista.style.listStyle = "none";
+  lista.style.padding = "0";
+
+  apostas.forEach((aposta) => {
+    const item = document.createElement("li");
+    item.style.marginBottom = "15px";
+    item.innerHTML = `
+      <strong>${aposta.descricao}</strong><br>
+      Valor: R$ ${Number(aposta.valor).toFixed(2)}<br>
+      Data: ${aposta.data}
+      <hr />
+    `;
+    lista.appendChild(item);
+  });
+
+  container.appendChild(lista);
+};
