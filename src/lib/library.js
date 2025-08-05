@@ -12,4 +12,15 @@
     return "Senha válida.";
   }
 
-  
+ const sortearAposta=() =>{
+  const numeroSorteado = Math.floor(Math.random() * 3) + 1;
+
+  if (numeroSorteado === 1) {
+    return "Derrota";
+  } else if (numeroSorteado === 2) {
+    return "Empate";
+  } else {
+    return "Vitória";
+  }
+}
+
