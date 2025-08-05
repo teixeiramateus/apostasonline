@@ -23,4 +23,9 @@
     return "Vitória";
   }
 }
+const removerSaldo=( saldo, valor) => {
+  const saldoFinal=saldo-valor
+  return saldoFinal;
+}
+
 
