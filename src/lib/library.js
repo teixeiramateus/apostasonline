@@ -53,4 +53,40 @@ const adicionarSaldo=(saldo, valor) => {
   const saldoFinal=saldo+valor
   return saldoFinal
 }
+function gerarRelatorioUsuario(acoes) {
+  const relatorio = {
+    totalApostas: 0,
+    totalDepositado: 0,
+    totalSacado: 0,
+    totalGanho: 0,
+    totalPerdido: 0,
+    historico: []
+  };
 
+  for (const acao of acoes) {
+    const { tipo, valor, data } = acao;
+
+    relatorio.historico.push(`${data} - ${tipo.toUpperCase()} R$${valor.toFixed(2)}`);
+    switch (tipo) {
+      case 'aposta':
+        relatorio.totalApostas += valor;
+        break;
+      case 'deposito':
+        relatorio.totalDepositado += valor;
+        break;
+      case 'saque':
+        relatorio.totalSacado += valor;
+        break;
+      case 'ganho':
+        relatorio.totalGanho += valor;
+        break;
+      case 'perda':
+        relatorio.totalPerdido += valor;
+        break;
+      default:
+        console.warn(`Ação desconhecida: ${tipo}`);
+    }
+  }
+
+  return relatorio;
+}
