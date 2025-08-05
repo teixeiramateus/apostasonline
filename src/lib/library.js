@@ -23,6 +23,19 @@
     return "Vitória";
   }
 }
+const verificarSucesso=(escolha,resultado)=>{
+    if (escolha===resultado){
+        return "sucesso";
+    }
+    else{
+        return "fracasso";
+    }
+}
+
+
+
+
+
 const removerSaldo=( saldo, valor) => {
   const saldoFinal=saldo-valor
   return saldoFinal;
