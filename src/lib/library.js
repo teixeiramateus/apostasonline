@@ -31,7 +31,16 @@ const verificarSucesso=(escolha,resultado)=>{
         return "fracasso";
     }
 }
-
+const calcularGanhos=(escolha,resultado,valorApostado,saldoEmConta,ODD)=>{
+    const resultadoAposta=verificarSucesso(escolha,resultado)
+    const cashback = 0.10
+}
+if (resultadoAposta==="sucesso") {
+    return saldoEmConta+(valorApostado*cashback)+(valorApostado*ODD);
+}
+else {
+    return saldoEmConta-(valorApostado*cashback);
+}
 
 
 
