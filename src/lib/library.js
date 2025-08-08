@@ -34,18 +34,15 @@ const verificarSucesso=(escolha,resultado)=>{
 const calcularGanhos=(escolha,resultado,valorApostado,saldoEmConta,ODD)=>{
     const resultadoAposta=verificarSucesso(escolha,resultado)
     const cashback = 0.10
-}
+
 if (resultadoAposta==="sucesso") {
     return saldoEmConta+(valorApostado*cashback)+(valorApostado*ODD);
 }
 else {
     return saldoEmConta-(valorApostado*cashback);
-}
+}}
 
-
-
-
-const removerSaldo=( saldo, valor) => {
+const removerSaldo=(saldo,valor) => {
   const saldoFinal=saldo-valor
   return saldoFinal;
 }
@@ -54,3 +51,11 @@ const adicionarSaldo=(saldo, valor) => {
   return saldoFinal
 }
 
+module.exports = {
+  verificarSenha,
+  sortearAposta,
+  calcularGanhos,
+  verificarSucesso,
+  adicionarSaldo,
+  removerSaldo
+};
