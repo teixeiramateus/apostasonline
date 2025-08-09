@@ -9,7 +9,7 @@
     if (!temMaiuscula || !temNumero) {
       return "A senha deve conter ao menos uma letra maiuscula e um numero.";
     }
-    return "Senha válida.";
+    return true;
   }
 
  const sortearAposta=() =>{

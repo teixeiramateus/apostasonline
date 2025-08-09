@@ -24,11 +24,33 @@
     </form>
   </main>
 
-  <script>
+  <script src="../src/library.js">
     document.getElementById("formCadastro").addEventListener("submit", function(event) {
       event.preventDefault(); 
-      window.location.href = "login.html";
-    });
+        const nome = document.getElementById("nome").value;
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+
+  const resultadoSenha = verificarSenha(senha);
+  if (resultadoSenha !== true) {
+    alert(resultadoSenha);
+    return;
+  }
+
+  let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+  if (usuarios.some(u => u.email === email)) {
+    alert("Email já cadastrado!");
+    return;
+  }
+
+  usuarios.push({ nome, email, senha, tipo: "usuario" });
+
+  localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+  alert("Cadastro realizado com sucesso!");
+  window.location.href = "login.html";
+});
   </script>
 </body>
 </html>
