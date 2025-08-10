@@ -9,7 +9,7 @@
     if (!temMaiuscula || !temNumero) {
       return "A senha deve conter ao menos uma letra maiuscula e um numero.";
     }
-    return "Senha válida.";
+    return true;
   }
 
  const sortearAposta=() =>{
@@ -34,18 +34,15 @@ const verificarSucesso=(escolha,resultado)=>{
 const calcularGanhos=(escolha,resultado,valorApostado,saldoEmConta,ODD)=>{
     const resultadoAposta=verificarSucesso(escolha,resultado)
     const cashback = 0.10
-}
+
 if (resultadoAposta==="sucesso") {
     return saldoEmConta+(valorApostado*cashback)+(valorApostado*ODD);
 }
 else {
     return saldoEmConta-(valorApostado*cashback);
-}
+}}
 
-
-
-
-const removerSaldo=( saldo, valor) => {
+const removerSaldo=(saldo,valor) => {
   const saldoFinal=saldo-valor
   return saldoFinal;
 }
@@ -53,7 +50,7 @@ const adicionarSaldo=(saldo, valor) => {
   const saldoFinal=saldo+valor
   return saldoFinal
 }
-function gerarRelatorioUsuario(acoes) {
+const gerarRelatorioUsuario=(acoes) => {
   const relatorio = {
     totalApostas: 0,
     totalDepositado: 0,
@@ -129,4 +126,16 @@ const exibirApostas = (containerId) => {
   });
 
   container.appendChild(lista);
+};
+
+ module.exports = {
+  verificarSenha,
+  sortearAposta,
+  calcularGanhos,
+  verificarSucesso,
+  adicionarSaldo,
+  removerSaldo,
+  gerarRelatorioUsuario,
+  salvarAposta,
+  exibirApostas
 };
