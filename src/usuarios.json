@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "usuario": "admin",
+    "senha": "admin123",
+    "tipo": "admin",
+    "saldo": 1000
+  },
+  {
+    "id": 2,
+    "usuario": "mateus",
+    "senha": "123456",
+    "tipo": "default",
+    "saldo": 500
+  }
+]
