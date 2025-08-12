@@ -5,6 +5,7 @@ const path = require("path");
 const app = express();
 app.use(express.json());
 app.use(express.static("public"));
+app.use("/lib", express.static(path.join(__dirname, "src", "lib")));
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, ".." ,"public", "login.html"));
@@ -24,7 +25,7 @@ function salvarUsuarios(usuarios) {
 }
 
 app.post("/api/cadastrar", (req, res) => {
-    const { nome, email, senha, tipo = "usuario" } = req.body;
+    const { nome, email, senha, tipo = "default" } = req.body;
     if (!email || !senha) {
         return res.json({ ok: false, msg: "Email e senha obrigatórios!" });
     }
