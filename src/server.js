@@ -53,7 +53,7 @@ app.post("/api/login", (req, res) => {
         return res.json({ ok: false, msg: "Email ou senha incorretos!" });
     }
 
-    res.json({ ok: true, tipo: usuario.tipo, nome: usuario.nome });
+    res.json({ ok: true, tipo: usuario.tipo, nome: usuario.nome});
 });
 
 app.listen(3000, () => console.log("Servidor rodando na porta 3000"));
