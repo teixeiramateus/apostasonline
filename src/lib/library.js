@@ -1,18 +1,18 @@
-   const verificarSenha = (senha) => {
-     const comprimentoMinimo = 6;
-     const tamanho=senha.length
-     if (tamanho < comprimentoMinimo) {
-      return `A senha deve ter no mínimo ${comprimentoMinimo} caracteres.`;
-    }
-    const temMaiuscula = /[A-Z]/.test(senha);
-    const temNumero = /[0-9]/.test(senha);
-    if (!temMaiuscula || !temNumero) {
-      return "A senha deve conter ao menos uma letra maiuscula e um numero.";
-    }
-    return true;
+export const verificarSenha = (senha) => {
+  const comprimentoMinimo = 6;
+  const tamanho = senha.length;
+  if (tamanho < comprimentoMinimo) {
+    return `A senha deve ter no mínimo ${comprimentoMinimo} caracteres.`;
   }
+  const temMaiuscula = /[A-Z]/.test(senha);
+  const temNumero = /[0-9]/.test(senha);
+  if (!temMaiuscula || !temNumero) {
+    return "A senha deve conter ao menos uma letra maiuscula e um numero.";
+  }
+  return true;
+};
 
- const sortearAposta=() =>{
+export const sortearAposta = () => {
   const numeroSorteado = Math.floor(Math.random() * 3) + 1;
 
   if (numeroSorteado === 1) {
@@ -22,35 +22,38 @@
   } else {
     return "Vitória";
   }
-}
-const verificarSucesso=(escolha,resultado)=>{
-    if (escolha===resultado){
-        return "sucesso";
-    }
-    else{
-        return "fracasso";
-    }
-}
-const calcularGanhos=(escolha,resultado,valorApostado,saldoEmConta,ODD)=>{
-    const resultadoAposta=verificarSucesso(escolha,resultado)
-    const cashback = 0.10
+};
 
-if (resultadoAposta==="sucesso") {
-    return saldoEmConta+(valorApostado*cashback)+(valorApostado*ODD);
-}
-else {
-    return saldoEmConta-(valorApostado*cashback);
-}}
+export const verificarSucesso = (escolha, resultado) => {
+  if (escolha === resultado) {
+    return "sucesso";
+  } else {
+    return "fracasso";
+  }
+};
 
-const removerSaldo=(saldo,valor) => {
-  const saldoFinal=saldo-valor
+export const calcularGanhos = (escolha, resultado, valorApostado, saldoEmConta, ODD) => {
+  const resultadoAposta = verificarSucesso(escolha, resultado);
+  const cashback = 0.10;
+
+  if (resultadoAposta === "sucesso") {
+    return saldoEmConta + (valorApostado * cashback) + (valorApostado * ODD);
+  } else {
+    return saldoEmConta - (valorApostado * cashback);
+  }
+};
+
+export const removerSaldo = (saldo, valor) => {
+  const saldoFinal = saldo - valor;
   return saldoFinal;
-}
-const adicionarSaldo=(saldo, valor) => {
-  const saldoFinal=saldo+valor
-  return saldoFinal
-}
-const gerarRelatorioUsuario=(acoes) => {
+};
+
+export const adicionarSaldo = (saldo, valor) => {
+  const saldoFinal = saldo + valor;
+  return saldoFinal;
+};
+
+export const gerarRelatorioUsuario = (acoes) => {
   const relatorio = {
     totalApostas: 0,
     totalDepositado: 0,
@@ -86,8 +89,9 @@ const gerarRelatorioUsuario=(acoes) => {
   }
 
   return relatorio;
-}
-const salvarAposta = (descricao, valor) => {
+};
+
+export const salvarAposta = (descricao, valor) => {
   const apostas = JSON.parse(localStorage.getItem("apostas")) || [];
 
   apostas.push({
@@ -98,7 +102,8 @@ const salvarAposta = (descricao, valor) => {
 
   localStorage.setItem("apostas", JSON.stringify(apostas));
 };
-const exibirApostas = (containerId) => {
+
+export const exibirApostas = (containerId) => {
   const container = document.getElementById(containerId);
   const apostas = JSON.parse(localStorage.getItem("apostas")) || [];
 
@@ -126,16 +131,4 @@ const exibirApostas = (containerId) => {
   });
 
   container.appendChild(lista);
-};
-
- module.exports = {
-  verificarSenha,
-  sortearAposta,
-  calcularGanhos,
-  verificarSucesso,
-  adicionarSaldo,
-  removerSaldo,
-  gerarRelatorioUsuario,
-  salvarAposta,
-  exibirApostas
 };
