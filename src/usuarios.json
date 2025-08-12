@@ -1,16 +1,16 @@
 [
   {
-    "id": 1,
-    "usuario": "admin",
+    "nome": "admin",
+    "email": "admin@gmail.com",
     "senha": "admin123",
     "tipo": "admin",
-    "saldo": 1000
+    "saldo": 0
   },
   {
-    "id": 2,
-    "usuario": "mateus",
+    "nome": "mateus",
+    "email": "fariamateus2016@gmail.com",
     "senha": "123456",
     "tipo": "default",
-    "saldo": 500
+    "saldo": 0
   }
 ]
