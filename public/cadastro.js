@@ -1,4 +1,4 @@
-import {verificarSenha} from "../src/lib/library.js"
+import {verificarSenha} from "/lib/library.js"
     document.getElementById("formCadastro").addEventListener("submit", async function(event) {
       event.preventDefault();
 

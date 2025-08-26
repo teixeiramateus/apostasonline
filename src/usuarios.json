@@ -12,5 +12,11 @@
     "senha": "123456",
     "tipo": "default",
     "saldo": 0
+  },
+  {
+    "nome": "teste01",
+    "email": "teste01@gmail.com",
+    "senha": "Teste01",
+    "tipo": "default"
   }
 ]
