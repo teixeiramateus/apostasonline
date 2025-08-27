@@ -14,9 +14,24 @@
     "saldo": 0
   },
   {
-    "nome": "teste01",
-    "email": "teste01@gmail.com",
-    "senha": "Teste01",
-    "tipo": "default"
+    "nome": "teste03",
+    "email": "teste03@gmail.com",
+    "senha": "Teste03",
+    "tipo": "default",
+    "saldo": 0
+  },
+  {
+    "nome": "teste04",
+    "email": "teste04@gmail.com",
+    "senha": "Testeo4",
+    "tipo": "default",
+    "saldo": 10
+  },
+  {
+    "nome": "teste05",
+    "email": "teste05@gmail.com",
+    "senha": "Teste05",
+    "tipo": "default",
+    "saldo": 0
   }
 ]

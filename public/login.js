@@ -13,7 +13,7 @@ document.getElementById("formLogin").addEventListener("submit", async function (
 
     const data = await resp.json();
     if (data.ok) {
-      localStorage.setItem("usuarioLogado", JSON.stringify({ nome: data.nome, email, tipo: data.tipo }));
+      localStorage.setItem("usuarioLogado", JSON.stringify({ nome: data.nome, email, tipo: data.tipo, saldo: data.saldo }));
       if (data.tipo === "admin") {
         window.location.href = "/admin/PaginaAdmin.html";
       } else {

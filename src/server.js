@@ -25,7 +25,7 @@ function salvarUsuarios(usuarios) {
 }
 
 app.post("/api/cadastrar", (req, res) => {
-    const { nome, email, senha, tipo = "default" } = req.body;
+    const { nome, email, senha, tipo, saldo} = req.body;
     if (!email || !senha) {
         return res.json({ ok: false, msg: "Email e senha obrigatórios!" });
     }
@@ -35,7 +35,7 @@ app.post("/api/cadastrar", (req, res) => {
         return res.json({ ok: false, msg: "Usuário já cadastrado!" });
     }
 
-    usuarios.push({ nome, email, senha, tipo });
+    usuarios.push({ nome, email, senha, tipo, saldo });
     salvarUsuarios(usuarios);
 
     res.json({ ok: true, msg: "Cadastro realizado com sucesso!" });

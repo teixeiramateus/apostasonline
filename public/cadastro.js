@@ -16,7 +16,7 @@ import {verificarSenha} from "/lib/library.js"
         const resp = await fetch("/api/cadastrar", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ nome, email, senha, tipo: "default" })
+          body: JSON.stringify({ nome, email, senha, tipo: "default", saldo: 0 })
         });
 
         const data = await resp.json();
