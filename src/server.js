@@ -5,7 +5,7 @@ const path = require("path");
 const app = express();
 app.use(express.json());
 app.use(express.static("public"));
-app.use("/lib", express.static(path.join(__dirname, "src", "lib")));
+app.use("/lib", express.static(path.join(__dirname, "lib")));
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, ".." ,"public", "login.html"));
@@ -25,7 +25,7 @@ function salvarUsuarios(usuarios) {
 }
 
 app.post("/api/cadastrar", (req, res) => {
-    const { nome, email, senha, tipo = "default" } = req.body;
+    const { nome, email, senha, tipo, saldo} = req.body;
     if (!email || !senha) {
         return res.json({ ok: false, msg: "Email e senha obrigatórios!" });
     }
@@ -35,7 +35,7 @@ app.post("/api/cadastrar", (req, res) => {
         return res.json({ ok: false, msg: "Usuário já cadastrado!" });
     }
 
-    usuarios.push({ nome, email, senha, tipo });
+    usuarios.push({ nome, email, senha, tipo, saldo });
     salvarUsuarios(usuarios);
 
     res.json({ ok: true, msg: "Cadastro realizado com sucesso!" });
@@ -54,7 +54,7 @@ app.post("/api/login", (req, res) => {
         return res.json({ ok: false, msg: "Email ou senha incorretos!" });
     }
 
-    res.json({ ok: true, tipo: usuario.tipo, nome: usuario.nome });
+    res.json({ ok: true, tipo: usuario.tipo, nome: usuario.nome});
 });
 
 app.listen(3000, () => console.log("Servidor rodando na porta 3000"));

@@ -1,4 +1,4 @@
-import {verificarSenha} from "../src/lib/library.js"
+import {verificarSenha} from "/lib/library.js"
     document.getElementById("formCadastro").addEventListener("submit", async function(event) {
       event.preventDefault();
 
@@ -16,7 +16,7 @@ import {verificarSenha} from "../src/lib/library.js"
         const resp = await fetch("/api/cadastrar", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ nome, email, senha, tipo: "default" })
+          body: JSON.stringify({ nome, email, senha, tipo: "default", saldo: 0 })
         });
 
         const data = await resp.json();
