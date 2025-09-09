@@ -43,16 +43,6 @@ export const calcularGanhos = (escolha, resultado, valorApostado, saldoEmConta, 
   }
 };
 
-export const removerSaldo = (saldo, valor) => {
-  const saldoFinal = saldo - valor;
-  return saldoFinal;
-};
-
-export const adicionarSaldo = (saldo, valor) => {
-  const saldoFinal = saldo + valor;
-  return saldoFinal;
-};
-
 export const gerarRelatorioUsuario = (acoes) => {
   const relatorio = {
     totalApostas: 0,
