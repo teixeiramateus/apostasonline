@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Evento</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="../images/image-removebg-preview.png" alt="Logo da Casa de Apostas"/>
+    </div>
+
+    <div class="perfil-menu">
+      <div class="perfil" onclick="toggleMenu()">D</div>
+      <div class="dropdown" id="menuPerfil">
+        <a href="../login.html">Sair da conta</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="registro-box">
+      <h2>Registrar Novo Jogo</h2>
+
+      <label for="time1">Time 1:</label>
+      <input type="text" id="time1" placeholder="Digite o nome do time 1" required>
+
+      <label for="time2">Time 2:</label>
+      <input type="text" id="time2" placeholder="Digite o nome do time 2" required>
+
+      <label for="data">Data do jogo:</label>
+      <input type="text" id="data" required>
+
+      <label for="odd1">Odd Time 1:</label>
+      <input type="number" step="0.01" id="odd1" placeholder="Ex: 1.75" required>
+
+      <label for="oddEmpate">Odd Empate:</label>
+      <input type="number" step="0.01" id="oddEmpate" placeholder="Ex: 3.20" required>
+
+      <label for="odd2">Odd Time 2:</label>
+      <input type="number" step="0.01" id="odd2" placeholder="Ex: 2.10" required>
+
+      <button class="registrar-btn">Cadastrar Jogo</button>
+    </div>
+  </main>
+
+  <script type="module" src="criarEvento.js">
+  </script>
+</body>
+</html>
