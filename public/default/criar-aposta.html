@@ -17,7 +17,7 @@
       <a href="modificar-saldo.html" class="modificarSaldo">Modificar Saldo</a>
     </div>
     <div class="perfil-menu">
-      <div class="perfil" onclick="toggleMenu()">D</div>
+      <div class="perfil" onclick="mostrarMenu()">D</div>
       <div class="dropdown" id="menuPerfil">
         <a href="../login.html">Sair da conta</a>
       </div>
@@ -73,7 +73,7 @@
   </main>
 
   <script>
-    function toggleMenu() {
+    function mostrarMenu() {
       const menu = document.getElementById('menuPerfil');
       menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
     }
@@ -89,6 +89,18 @@
     document.getElementById('enviarAposta').addEventListener('click', () => {
   window.location.href = "Paginainicial.html";
 });
+
+ document.addEventListener("DOMContentLoaded", () => {
+  const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+  if (usuario && usuario.saldo !== undefined) {
+    const saldoEl = document.querySelector(".saldo");
+    saldoEl.textContent = `R$ ${usuario.saldo.toFixed(2)}`;
+  } else {
+    console.error("Usuário não encontrado ou saldo ausente.");
+  }
+});
+
   </script>
 </body>
 </html>

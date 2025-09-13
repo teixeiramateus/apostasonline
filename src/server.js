@@ -54,7 +54,80 @@ app.post("/api/login", (req, res) => {
         return res.json({ ok: false, msg: "Email ou senha incorretos!" });
     }
 
-    res.json({ ok: true, tipo: usuario.tipo, nome: usuario.nome});
+    res.json({ ok: true, tipo: usuario.tipo, nome: usuario.nome, saldo:usuario.saldo});
+});
+
+app.post("/api/movimentar", (req, res) => {
+  const { email, operacao, valor } = req.body;
+
+  let usuarios = carregarUsuarios(); 
+  let usuario = usuarios.find(u => u.email === email);
+
+  if (!usuario) {
+    return res.json({ ok: false, msg: "Usuário não encontrado!" });
+  }
+
+  if (operacao === "sacar") {
+    if (valor <= 0) {
+      return res.json({ ok: false, msg: "O valor precisa ser maior que zero!" });
+    }
+    if (usuario.saldo < valor) {
+      return res.json({ ok: false, msg: "Saldo insuficiente para saque!" });
+    }
+    usuario.saldo -= valor;
+  } else if (operacao === "depositar") {
+    if (valor <= 0) {
+      return res.json({ ok: false, msg: "O valor precisa ser maior que zero!" });
+    }
+    usuario.saldo += valor;
+  } else {
+    return res.json({ ok: false, msg: "Operação inválida!" });
+  }
+
+  salvarUsuarios(usuarios);
+
+   return res.json({ ok: true, novoSaldo: usuario.saldo, msg: "Operação realizada com sucesso!" });
+});
+
+  const jogosPath = path.join(__dirname, "jogos.json");
+
+function carregarJogos() {
+  if (!fs.existsSync(jogosPath)) {
+    fs.writeFileSync(jogosPath, "[]", "utf8");
+  }
+  return JSON.parse(fs.readFileSync(jogosPath, "utf8"));
+}
+
+function salvarJogos(jogos) {
+  fs.writeFileSync(jogosPath, JSON.stringify(jogos, null, 2), "utf8");
+}
+
+app.post("/api/registrar-jogo", (req, res) => {
+
+  const { time1, time2, data, odd1, oddEmpate, odd2 } = req.body;
+
+  if (!time1 || !time2 || !data || !odd1 || !oddEmpate || !odd2) {
+    return res.json({ ok: false, msg: "Todos os campos são obrigatórios!" });
+  }
+
+  let jogos = carregarJogos();
+
+  const novoId = jogos.length > 0 ? jogos[jogos.length - 1].id + 1 : 1;
+
+  const novoJogo = {
+    id: novoId,
+    time1,
+    time2,
+    data,
+    odd1,
+    oddEmpate,
+    odd2
+  };
+
+  jogos.push(novoJogo);
+  salvarJogos(jogos);
+
+  res.json({ ok: true, msg: "Jogo registrado com sucesso!", jogo: novoJogo });
 });
 
 app.listen(3000, () => console.log("Servidor rodando na porta 3000"));

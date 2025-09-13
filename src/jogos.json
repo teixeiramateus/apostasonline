@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "time1": "Flamengo",
+    "time2": "Vasco",
+    "data": "10/3/2009",
+    "odd1": 1.25,
+    "oddEmpate": 1.5,
+    "odd2": 2
+  },
+  {
+    "id": 2,
+    "time1": "Cruzeiro",
+    "time2": "Atlético-MG",
+    "data": "20/09/2025",
+    "odd1": 1.2,
+    "oddEmpate": 1.5,
+    "odd2": 1.8
+  }
+]
