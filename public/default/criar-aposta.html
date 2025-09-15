@@ -26,85 +26,28 @@
     </div>
   </header>
 
-  <main>
-    <h1 class="painel">Próximos Jogos – Faça sua Aposta</h1>
-    <div class="jogos-container" id="jogosContainer"></div>
+<main>
+  <h1 class="painel">Próximos Jogos – Faça sua Aposta</h1>
+  <div class="jogos-container" id="jogosContainer"></div>
 
-    <div class="enviar">
-      <button id="enviarAposta" class="criarAposta">Confirmar Aposta</button>
-      <a href="index.html" class="criarAposta">Cancelar</a>
-    </div>
+  <div class="aposta-info">
+    <span>Nenhuma aposta selecionada</span>
+  </div>
+  
+  <div class="aposta-input">
+    <label for="valorAposta">Valor da aposta (R$):</label>
+    <input type="number" id="valorAposta" min="1" placeholder="0.00">
+  </div>
 
-    <div id="mensagem" style="margin-top:20px;"></div>
-  </main>
+  <div class="enviar">
+    <button id="enviarAposta" class="criarAposta">Confirmar Aposta</button>
+    <a href="index.html" class="criarAposta">Cancelar</a>
+  </div>
 
-  <script>
-    function mostrarMenu() {
-      const menu = document.getElementById('menuPerfil');
-      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-    }
+  <div id="mensagem" style="margin-top:20px;"></div>
+</main>
 
-    async function carregarJogos() {
-      try {
-        const resp = await fetch("/api/listar-jogos");
-        const jogos = await resp.json();
-
-        const container = document.getElementById("jogosContainer");
-        container.innerHTML = "";
-
-        jogos.forEach(jogo => {
-          const card = document.createElement("div");
-          card.classList.add("Card-jogos");
-
-          card.innerHTML = `
-          <div class="times">
-            <span>${jogo.time1} vs ${jogo.time2}</span>
-            <small>Data: ${jogo.data}</small>
-          </div>
-          <div class="odds">
-           <button jogo-id="${jogo.id}" data-pick="${jogo.time1}" data-odd="${jogo.odd1}">
-          ${jogo.time1} (${jogo.odd1})
-</button>
-        <button jogo-id="${jogo.id}" data-pick="Empate" data-odd="${jogo.oddEmpate}">
-          Empate (${jogo.oddEmpate})
-        </button>
-        <button jogo-id="${jogo.id}" data-pick="${jogo.time2}" data-odd="${jogo.odd2}">
-          ${jogo.time2} (${jogo.odd2})
-        </button>
-          </div>
-        `;
-
-          container.appendChild(card);
-        });
-
-        document.querySelectorAll('.odds button').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const sibs = btn.parentElement.querySelectorAll('button');
-            sibs.forEach(s => s.classList.remove('selected'));
-            btn.classList.add('selected');
-          });
-        });
-      } catch (err) {
-        console.error("Erro ao carregar jogos:", err);
-      }
-    }
-    document.getElementById('enviarAposta').addEventListener('click', () => {
-      window.location.href = "Paginainicial.html";
-    });
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
-
-      if (usuario && usuario.saldo !== undefined) {
-        const saldoEl = document.querySelector(".saldo");
-        saldoEl.textContent = `R$ ${usuario.saldo.toFixed(2)}`;
-      } else {
-        console.error("Usuário não encontrado ou saldo ausente.");
-      }
-
-      carregarJogos();
-    });
+  <script type="module" src="criar-aposta.js">
   </script>
 </body>
-
 </html>

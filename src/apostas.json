@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "apostador": "teste04@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "1",
+        "odd": 2,
+        "pick": "Vasco"
+      }
+    ],
+    "oddTotal": "2.00",
+    "tipo": "Simples",
+    "valor": 10,
+    "resultado": "indefinido"
+  },
+  {
+    "id": 2,
+    "apostador": "teste04@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "3",
+        "odd": 2,
+        "pick": "Real madrid"
+      }
+    ],
+    "oddTotal": "2.00",
+    "tipo": "Simples",
+    "valor": 20,
+    "resultado": "indefinido"
+  }
+]
