@@ -27,8 +27,10 @@
   </header>
 
   <main>
-    <div class="panel">Placar com os próximos jogos</div>
+    <div class="panel"> Próximos jogos
 
+  <div id="lista-jogos" class="jogos-container"></div>
+</div>
     <a href="criar-aposta.html" class="criarAposta">Criar aposta</a>
 
     <div class="panel">Histórico de apostas</div>
@@ -43,14 +45,38 @@
    document.addEventListener("DOMContentLoaded", () => {
   const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
 
+  async function carregarJogos() {
+  try {
+    const resp = await fetch("/api/listar-jogos");
+    const jogos = await resp.json();
+
+    const lista = document.getElementById("lista-jogos");
+    lista.innerHTML = "";
+
+    if (jogos.length === 0) {
+      lista.textContent = "Nenhum jogo cadastrado.";
+      return;
+    }
+
+    jogos.forEach(jogo => {
+      const div = document.createElement("div");
+      div.classList.add("jogo-item");
+      div.textContent = `${jogo.time1} vs ${jogo.time2} - ${jogo.data} | Odds: ${jogo.odd1} / ${jogo.oddEmpate} / ${jogo.odd2}`;
+      lista.appendChild(div);
+    });
+  } catch (err) {
+    console.error("Erro ao carregar jogos:", err);
+  }
+}
+
   if (usuario && usuario.saldo !== undefined) {
     const saldoEl = document.querySelector(".saldo");
     saldoEl.textContent = `R$ ${usuario.saldo.toFixed(2)}`;
   } else {
     console.error("Usuário não encontrado ou saldo ausente.");
   }
+  carregarJogos();
 });
-
   </script>
 </body>
 </html>

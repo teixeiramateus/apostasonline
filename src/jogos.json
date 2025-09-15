@@ -6,7 +6,8 @@
     "data": "10/3/2009",
     "odd1": 1.25,
     "oddEmpate": 1.5,
-    "odd2": 2
+    "odd2": 2,
+    "resultado": "indefinido"
   },
   {
     "id": 2,
@@ -15,6 +16,17 @@
     "data": "20/09/2025",
     "odd1": 1.2,
     "oddEmpate": 1.5,
-    "odd2": 1.8
+    "odd2": 1.8,
+    "resultado": "indefinido"
+  },
+  {
+    "id": 3,
+    "time1": "Barcelona",
+    "time2": "Real madrid",
+    "data": "20/09/2025",
+    "odd1": 1.7,
+    "oddEmpate": 1.5,
+    "odd2": 2,
+    "resultado": "indefinido"
   }
 ]

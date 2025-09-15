@@ -10,7 +10,8 @@
     data: document.getElementById("data").value,
     odd1: parseFloat(document.getElementById("odd1").value),
     oddEmpate: parseFloat(document.getElementById("oddEmpate").value),
-    odd2: parseFloat(document.getElementById("odd2").value)
+    odd2: parseFloat(document.getElementById("odd2").value),
+    resultado: "indefinido"
   };
 
   try {

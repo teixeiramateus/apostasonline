@@ -104,7 +104,7 @@ function salvarJogos(jogos) {
 
 app.post("/api/registrar-jogo", (req, res) => {
 
-  const { time1, time2, data, odd1, oddEmpate, odd2 } = req.body;
+  const { time1, time2, data, odd1, oddEmpate, odd2, resultado } = req.body;
 
   if (!time1 || !time2 || !data || !odd1 || !oddEmpate || !odd2) {
     return res.json({ ok: false, msg: "Todos os campos são obrigatórios!" });
@@ -121,13 +121,19 @@ app.post("/api/registrar-jogo", (req, res) => {
     data,
     odd1,
     oddEmpate,
-    odd2
+    odd2,
+    resultado
   };
 
   jogos.push(novoJogo);
   salvarJogos(jogos);
 
   res.json({ ok: true, msg: "Jogo registrado com sucesso!", jogo: novoJogo });
+});
+
+app.get("/api/listar-jogos", (req, res) => {
+  let jogos = carregarJogos();
+  res.json(jogos);
 });
 
 app.listen(3000, () => console.log("Servidor rodando na porta 3000"));
