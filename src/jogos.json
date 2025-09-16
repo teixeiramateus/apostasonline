@@ -7,7 +7,7 @@
     "odd1": 1.25,
     "oddEmpate": 1.5,
     "odd2": 2,
-    "resultado": "indefinido"
+    "resultado": "Vasco"
   },
   {
     "id": 2,
@@ -17,7 +17,7 @@
     "odd1": 1.2,
     "oddEmpate": 1.5,
     "odd2": 1.8,
-    "resultado": "indefinido"
+    "resultado": "Atlético-MG"
   },
   {
     "id": 3,
@@ -27,6 +27,16 @@
     "odd1": 1.7,
     "oddEmpate": 1.5,
     "odd2": 2,
+    "resultado": "Barcelona"
+  },
+  {
+    "id": 4,
+    "time1": "Corinthians",
+    "time2": "Santos",
+    "data": "30/09/2025",
+    "odd1": 1.5,
+    "oddEmpate": 1.7,
+    "odd2": 2.3,
     "resultado": "indefinido"
   }
 ]

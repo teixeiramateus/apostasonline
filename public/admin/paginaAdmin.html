@@ -28,8 +28,8 @@
 
     <div class="admin-actions">
       <a href="criarEvento.html" class="criarAposta">Criar Evento</a>
-      <a href="sortear-resultados.html" class="criarAposta">Sortear resultados</a>
-      <a href="emitir-relatorio.html" class="criarAposta">Emitir relatório</a>
+      <a href="sorteio.html" class="criarAposta">Sortear resultados</a>
+      <a href="relatorio.html" class="criarAposta">Emitir relatório</a>
     </div>
   </main>
 
@@ -41,7 +41,7 @@
 
     async function carregarJogos() {
   try {
-    const resp = await fetch("/api/listar-jogos");
+    const resp = await fetch("/api/listar-jogos-disponiveis");
     const jogos = await resp.json();
 
     const lista = document.getElementById("lista-jogos");

@@ -411,3 +411,92 @@ main {
       color: black;
       font-weight: bold;
     }
+
+    .jogos-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+.card-jogo {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+
+.card-jogo:hover {
+  transform: scale(1.01);
+}
+
+.card-jogo .info {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-jogo button {
+  background: #ffd700;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card-jogo button:hover {
+  background: #e6c200;
+}
+
+#historicoContainer {
+  max-width: 900px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.Card-jogos {
+  background-color: #1d1c1c;
+  border: 2px solid #ffd700;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.Card-jogos:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.aposta-detalhes span {
+  display: block;
+  font-size: 1rem;
+  color: #ffd700;
+}
+
+.aposta-selecionadas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aposta-selecionadas span {
+  background-color: #ffd700;
+  color: #1e1e1e;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}

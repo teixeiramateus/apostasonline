@@ -28,5 +28,40 @@
     "tipo": "Simples",
     "valor": 20,
     "resultado": "indefinido"
+  },
+  {
+    "id": 3,
+    "apostador": "teste03@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "2",
+        "odd": 1.8,
+        "pick": "Atlético-MG"
+      },
+      {
+        "jogoId": "3",
+        "odd": 1.7,
+        "pick": "Barcelona"
+      }
+    ],
+    "oddTotal": "3.06",
+    "tipo": "Múltipla",
+    "valor": 30,
+    "resultado": "sucesso"
+  },
+  {
+    "id": 4,
+    "apostador": "teste03@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "4",
+        "odd": 1.7,
+        "pick": "Empate"
+      }
+    ],
+    "oddTotal": "1.70",
+    "tipo": "Simples",
+    "valor": 64.8,
+    "resultado": "indefinido"
   }
 ]

@@ -2,7 +2,7 @@
 
   async function carregarJogos() {
     try {
-      const resp = await fetch("/api/listar-jogos");
+      const resp = await fetch("/api/listar-jogos-disponiveis");
       const jogos = await resp.json();
 
       const container = document.getElementById("jogosContainer");
@@ -59,27 +59,31 @@
   }
 
   function atualizarApostaInfo() {
-    const infoBox = document.querySelector(".aposta-info");
-    if (!infoBox) return;
+  const infoBox = document.querySelector(".aposta-info");
+  if (!infoBox) return;
 
-    if (apostasSelecionadas.length === 0) {
-      infoBox.innerHTML = `<span>Nenhuma aposta selecionada</span>`;
-      return;
-    }
-
-    const totalOdd = apostasSelecionadas.reduce((acc, a) => acc + a.odd, 0).toFixed(2);
-    const tipo = apostasSelecionadas.length > 1 ? "Múltipla" : apostasSelecionadas[0].pick;
-
-    const valor = parseFloat(document.getElementById("valorAposta").value) || 0;
-    const retorno = (valor * totalOdd).toFixed(2);
-
-    infoBox.innerHTML = `
-      <span>Aposta selecionada: ${tipo}</span>
-      <span>Odd total: ${totalOdd}</span>
-      <span>Valor apostado: R$ ${valor.toFixed(2)}</span>
-      <span>Retorno esperado: R$ ${retorno}</span>
-    `;
+  if (apostasSelecionadas.length === 0) {
+    infoBox.innerHTML = `<span>Nenhuma aposta selecionada</span>`;
+    return;
   }
+
+  const totalOdd = apostasSelecionadas.reduce((acc, a) => acc * a.odd, 1).toFixed(2);
+  const tipo = apostasSelecionadas.length > 1 ? "Múltipla" : apostasSelecionadas[0].pick;
+
+  const valor = parseFloat(document.getElementById("valorAposta").value) || 0;
+
+  const retornoBase = valor * totalOdd;
+  const cashback = valor * 0.10;
+  const retornoTotal = retornoBase + cashback;
+
+  infoBox.innerHTML = `
+    <span>Aposta selecionada: ${tipo}</span>
+    <span>Odd total: ${totalOdd}</span>
+    <span>Valor apostado: R$ ${valor.toFixed(2)}</span>
+    <span>Cashback esperado: R$ ${cashback.toFixed(2)}</span>
+    <span>Retorno esperado total: R$ ${retornoTotal.toFixed(2)}</span>
+  `;
+}
 
   document.addEventListener("input", e => {
     if (e.target.id === "valorAposta") {
@@ -120,7 +124,6 @@
 
   const tipo = apostasSelecionadas.length > 1 ? "Múltipla" : "Simples";
 
-  // **Certifique-se de criar a variável aposta antes do fetch**
   const aposta = {
     apostador: usuario.email,
     apostasSelecionadas,
@@ -140,7 +143,6 @@
     if (resp.ok) {
       alert("Aposta registrada com sucesso!");
 
-      // Atualiza saldo do usuário no frontend
       usuario.saldo = data.novoSaldo;
       document.querySelector(".saldo").textContent = `R$ ${usuario.saldo.toFixed(2)}`;
       localStorage.setItem("usuarioLogado", JSON.stringify(usuario));
