@@ -1,7 +1,7 @@
- function mostrarMenu() {
-      const menu = document.getElementById('menuPerfil');
-      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-    }
+ window.mostrarMenu = function() {
+  const menu = document.getElementById('menuPerfil');
+  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
 
      document.addEventListener("DOMContentLoaded", () => {
   const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));

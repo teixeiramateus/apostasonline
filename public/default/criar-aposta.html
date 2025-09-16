@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Criar Aposta – Casa de Apostas</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
+
 <body>
   <header>
     <div class="logo">
-      <img src="../images/image-removebg-preview.png" alt="Logo da Casa de Apostas"/>
+      <img src="../images/image-removebg-preview.png" alt="Logo da Casa de Apostas" />
     </div>
     <div class="saldo-container">
       <span>Saldo:</span>
@@ -24,83 +26,28 @@
     </div>
   </header>
 
-  <main>
-    <h1 class="painel">Próximos Jogos – Faça sua Aposta</h1>
-    <div class="jogos-container">
-      <div class="Card-jogos">
-        <div class="times">
-          <span>Flamengo vs Palmeiras</span>
-          <small>Data: 2025‑08‑05 • 19:00</small>
-        </div>
-        <div class="odds">
-          <button jogo-id="1" data-pick="Flamengo" data-odd="2.10">Flamengo (2.10)</button>
-          <button jogo-id="1" data-pick="Empate" data-odd="3.20">Empate (3.20)</button>
-          <button jogo-id="1" data-pick="Palmeiras" data-odd="3.00">Palmeiras (3.00)</button>
-        </div>
-      </div>
+<main>
+  <h1 class="painel">Próximos Jogos – Faça sua Aposta</h1>
+  <div class="jogos-container" id="jogosContainer"></div>
 
-      <div class="Card-jogos">
-        <div class="times">
-          <span>São Paulo vs Corinthians</span>
-          <small>Data: 2025‑08‑06 • 16:00</small>
-        </div>
-        <div class="odds">
-          <button jogo-id="2" data-pick="São Paulo" data-odd="2.50">São Paulo (2.50)</button>
-          <button jogo-id="2" data-pick="Empate" data-odd="3.30">Empate (3.30)</button>
-          <button jogo-id="2" data-pick="Corinthians" data-odd="2.80">Corinthians (2.80)</button>
-        </div>
-      </div>
+  <div class="aposta-info">
+    <span>Nenhuma aposta selecionada</span>
+  </div>
+  
+  <div class="aposta-input">
+    <label for="valorAposta">Valor da aposta (R$):</label>
+    <input type="number" id="valorAposta" min="1" placeholder="0.00">
+  </div>
 
-      <div class="Card-jogos">
-        <div class="times">
-          <span>Atlético-MG vs Vasco</span>
-          <small>Data: 2025‑08‑07 • 20:00</small>
-        </div>
-        <div class="odds">
-          <button jogo-id="3" data-pick="Atlético-MG" data-odd="1.90">Atlético-MG (1.90)</button>
-          <button jogo-id="3" data-pick="Empate" data-odd="3.40">Empate (3.40)</button>
-          <button jogo-id="3" data-pick="Vasco" data-odd="4.00">Vasco (4.00)</button>
-        </div>
-      </div>
-    </div>
+  <div class="enviar">
+    <button id="enviarAposta" class="criarAposta">Confirmar Aposta</button>
+    <a href="index.html" class="criarAposta">Cancelar</a>
+  </div>
 
-    <div class="enviar">
-      <button id="enviarAposta" class="criarAposta">Confirmar Aposta</button>
-      <a href="index.html" class="criarAposta">Cancelar</a>
-    </div>
+  <div id="mensagem" style="margin-top:20px;"></div>
+</main>
 
-    <div id="mensagem" style="margin-top:20px;"></div>
-  </main>
-
-  <script>
-    function mostrarMenu() {
-      const menu = document.getElementById('menuPerfil');
-      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-    }
-
-    document.querySelectorAll('.odds button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const sibs = btn.parentElement.querySelectorAll('button');
-        sibs.forEach(s => s.classList.remove('selected'));
-        btn.classList.add('selected');
-      });
-    });
-
-    document.getElementById('enviarAposta').addEventListener('click', () => {
-  window.location.href = "Paginainicial.html";
-});
-
- document.addEventListener("DOMContentLoaded", () => {
-  const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
-
-  if (usuario && usuario.saldo !== undefined) {
-    const saldoEl = document.querySelector(".saldo");
-    saldoEl.textContent = `R$ ${usuario.saldo.toFixed(2)}`;
-  } else {
-    console.error("Usuário não encontrado ou saldo ausente.");
-  }
-});
-
+  <script type="module" src="criar-aposta.js">
   </script>
 </body>
 </html>

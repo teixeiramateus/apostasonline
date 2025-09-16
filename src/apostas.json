@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "apostador": "teste04@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "1",
+        "odd": 2,
+        "pick": "Vasco"
+      }
+    ],
+    "oddTotal": "2.00",
+    "tipo": "Simples",
+    "valor": 10,
+    "resultado": "indefinido"
+  },
+  {
+    "id": 2,
+    "apostador": "teste04@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "3",
+        "odd": 2,
+        "pick": "Real madrid"
+      }
+    ],
+    "oddTotal": "2.00",
+    "tipo": "Simples",
+    "valor": 20,
+    "resultado": "indefinido"
+  },
+  {
+    "id": 3,
+    "apostador": "teste03@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "2",
+        "odd": 1.8,
+        "pick": "Atlético-MG"
+      },
+      {
+        "jogoId": "3",
+        "odd": 1.7,
+        "pick": "Barcelona"
+      }
+    ],
+    "oddTotal": "3.06",
+    "tipo": "Múltipla",
+    "valor": 30,
+    "resultado": "sucesso"
+  },
+  {
+    "id": 4,
+    "apostador": "teste03@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "4",
+        "odd": 1.7,
+        "pick": "Empate"
+      }
+    ],
+    "oddTotal": "1.70",
+    "tipo": "Simples",
+    "valor": 64.8,
+    "resultado": "sucesso"
+  },
+  {
+    "id": 5,
+    "apostador": "teste03@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "5",
+        "odd": 1.7,
+        "pick": "Empate"
+      }
+    ],
+    "oddTotal": "1.70",
+    "tipo": "Simples",
+    "valor": 20,
+    "resultado": "sucesso"
+  },
+  {
+    "id": 6,
+    "apostador": "teste03@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "4",
+        "odd": 1.7,
+        "pick": "Empate"
+      },
+      {
+        "jogoId": "6",
+        "odd": 2.5,
+        "pick": "Vasco"
+      }
+    ],
+    "oddTotal": "4.25",
+    "tipo": "Múltipla",
+    "valor": 36,
+    "resultado": "sucesso"
+  }
+]

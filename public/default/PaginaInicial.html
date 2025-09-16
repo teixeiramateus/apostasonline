@@ -18,39 +18,26 @@
       <a href="modificar-saldo.html" class="modificarSaldo">Modificar Saldo</a>
     </div>
 
-    <div class="perfil-menu">
-      <div class="perfil" onclick="mostrarMenu()">D</div>
+       <div class="perfil-menu">
+      <button class="perfil" onclick="mostrarMenu()">D</button>
       <div class="dropdown" id="menuPerfil">
         <a href="../login.html">Sair da conta</a>
       </div>
     </div>
+    </div>
   </header>
 
   <main>
-    <div class="panel">Placar com os próximos jogos</div>
+    <div class="panel"> Próximos jogos
 
+  <div id="lista-jogos" class="jogos-container"></div>
+</div>
     <a href="criar-aposta.html" class="criarAposta">Criar aposta</a>
-
-    <div class="panel">Histórico de apostas</div>
+    <h1>Histórico de apostas:</h1>
+    <div class="jogos-container" id="historicoContainer"></div>
   </main>
 
-  <script>
-    function mostrarMenu() {
-      const menu = document.getElementById('menuPerfil');
-      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-    }
-
-   document.addEventListener("DOMContentLoaded", () => {
-  const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
-
-  if (usuario && usuario.saldo !== undefined) {
-    const saldoEl = document.querySelector(".saldo");
-    saldoEl.textContent = `R$ ${usuario.saldo.toFixed(2)}`;
-  } else {
-    console.error("Usuário não encontrado ou saldo ausente.");
-  }
-});
-
+  <script type="module" src="PaginaInicial.js">
   </script>
 </body>
 </html>

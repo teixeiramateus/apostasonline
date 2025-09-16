@@ -16,11 +16,11 @@ export const sortearAposta = () => {
   const numeroSorteado = Math.floor(Math.random() * 3) + 1;
 
   if (numeroSorteado === 1) {
-    return "Derrota";
+    return "time 1";
   } else if (numeroSorteado === 2) {
     return "Empate";
   } else {
-    return "Vitória";
+    return "time 2";
   }
 };
 

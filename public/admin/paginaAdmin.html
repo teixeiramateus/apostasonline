@@ -13,7 +13,7 @@
     </div>
 
     <div class="perfil-menu">
-      <button class="perfil" onclick="toggleMenu()">A</button>
+      <button class="perfil" onclick="mostrarMenu()">A</button>
       <div class="dropdown" id="menuPerfil">
         <a href="../login.html">Sair da conta</a>
       </div>
@@ -21,21 +21,48 @@
   </header>
 
   <main>
-    <div class="panel">Placar com os próximos jogos</div>
+    <div class="panel"> Próximos jogos
+
+  <div id="lista-jogos" class="jogos-container"></div>
+</div>
 
     <div class="admin-actions">
       <a href="criarEvento.html" class="criarAposta">Criar Evento</a>
-      <a href="sortear-resultados.html" class="criarAposta">Sortear resultados</a>
-      <a href="emitir-relatorio.html" class="criarAposta">Emitir relatório</a>
+      <a href="sorteio.html" class="criarAposta">Sortear resultados</a>
+      <a href="relatorio.html" class="criarAposta">Emitir relatório</a>
     </div>
   </main>
 
   <script>
-    function toggleMenu() {
+    function mostrarMenu() {
       const menu = document.getElementById('menuPerfil');
       menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
     }
 
+    async function carregarJogos() {
+  try {
+    const resp = await fetch("/api/listar-jogos-disponiveis");
+    const jogos = await resp.json();
+
+    const lista = document.getElementById("lista-jogos");
+    lista.innerHTML = "";
+
+    if (jogos.length === 0) {
+      lista.textContent = "Nenhum jogo cadastrado.";
+      return;
+    }
+
+    jogos.forEach(jogo => {
+      const div = document.createElement("div");
+      div.classList.add("jogo-item");
+      div.textContent = `${jogo.time1} vs ${jogo.time2} - ${jogo.data} | Odds: ${jogo.odd1} / ${jogo.oddEmpate} / ${jogo.odd2}`;
+      lista.appendChild(div);
+    });
+  } catch (err) {
+    console.error("Erro ao carregar jogos:", err);
+  }
+}
+  carregarJogos();
   </script>
 </body>
 </html>
