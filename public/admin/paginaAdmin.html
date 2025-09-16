@@ -13,7 +13,7 @@
     </div>
 
     <div class="perfil-menu">
-      <button class="perfil" onclick="toggleMenu()">A</button>
+      <button class="perfil" onclick="mostrarMenu()">A</button>
       <div class="dropdown" id="menuPerfil">
         <a href="../login.html">Sair da conta</a>
       </div>
@@ -34,7 +34,7 @@
   </main>
 
   <script>
-    function toggleMenu() {
+    function mostrarMenu() {
       const menu = document.getElementById('menuPerfil');
       menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
     }

@@ -1,5 +1,10 @@
   let apostasSelecionadas = [];
 
+  window.mostrarMenu = function() {
+  const menu = document.getElementById('menuPerfil');
+  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+
   async function carregarJogos() {
     try {
       const resp = await fetch("/api/listar-jogos-disponiveis");

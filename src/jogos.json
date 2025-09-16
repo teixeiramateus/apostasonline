@@ -37,6 +37,26 @@
     "odd1": 1.5,
     "oddEmpate": 1.7,
     "odd2": 2.3,
-    "resultado": "indefinido"
+    "resultado": "Empate"
+  },
+  {
+    "id": 5,
+    "time1": "Brasil",
+    "time2": "Chile",
+    "data": "18/09/2025",
+    "odd1": 1.25,
+    "oddEmpate": 1.7,
+    "odd2": 3.1,
+    "resultado": "Empate"
+  },
+  {
+    "id": 6,
+    "time1": "Vasco",
+    "time2": "Botafogo",
+    "data": "20/09/2025",
+    "odd1": 2.5,
+    "oddEmpate": 2,
+    "odd2": 1.5,
+    "resultado": "Vasco"
   }
 ]

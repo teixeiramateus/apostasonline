@@ -62,6 +62,41 @@
     "oddTotal": "1.70",
     "tipo": "Simples",
     "valor": 64.8,
-    "resultado": "indefinido"
+    "resultado": "sucesso"
+  },
+  {
+    "id": 5,
+    "apostador": "teste03@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "5",
+        "odd": 1.7,
+        "pick": "Empate"
+      }
+    ],
+    "oddTotal": "1.70",
+    "tipo": "Simples",
+    "valor": 20,
+    "resultado": "sucesso"
+  },
+  {
+    "id": 6,
+    "apostador": "teste03@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "4",
+        "odd": 1.7,
+        "pick": "Empate"
+      },
+      {
+        "jogoId": "6",
+        "odd": 2.5,
+        "pick": "Vasco"
+      }
+    ],
+    "oddTotal": "4.25",
+    "tipo": "Múltipla",
+    "valor": 36,
+    "resultado": "sucesso"
   }
 ]

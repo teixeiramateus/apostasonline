@@ -51,7 +51,6 @@ app.post("/api/cadastrar", (req, res) => {
   res.json({ ok: true, msg: "Cadastro realizado com sucesso!" });
 });
 
-// -------------------- LOGIN COM ATUALIZAÇÃO DE APOSTAS --------------------
 app.post("/api/login", (req, res) => {
   const { email, senha } = req.body;
   if (!email || !senha) return res.json({ ok: false, msg: "Email e senha obrigatórios!" });
@@ -60,7 +59,6 @@ app.post("/api/login", (req, res) => {
   let usuario = usuarios.find(u => u.email === email && u.senha === senha);
   if (!usuario) return res.json({ ok: false, msg: "Email ou senha incorretos!" });
 
-  // -------------------- PROCESSAR APOSTAS --------------------
   let apostas = carregarApostas();
   let jogos = carregarJogos();
 
@@ -104,17 +102,50 @@ app.post("/api/movimentar", (req, res) => {
   let usuario = usuarios.find(u => u.email === email);
   if (!usuario) return res.json({ ok: false, msg: "Usuário não encontrado!" });
 
-  if (operacao === "sacar") {
-    if (valor <= 0) return res.json({ ok: false, msg: "O valor precisa ser maior que zero!" });
-    if (usuario.saldo < valor) return res.json({ ok: false, msg: "Saldo insuficiente!" });
-    usuario.saldo -= valor;
-  } else if (operacao === "depositar") {
-    if (valor <= 0) return res.json({ ok: false, msg: "O valor precisa ser maior que zero!" });
-    usuario.saldo += valor;
-  } else return res.json({ ok: false, msg: "Operação inválida!" });
+  if (valor <= 0) return res.json({ ok: false, msg: "O valor precisa ser maior que zero!" });
 
+  if (operacao === "sacar" && usuario.saldo < valor) {
+    return res.json({ ok: false, msg: "Saldo insuficiente!" });
+  }
+
+  usuario.saldo += operacao === "depositar" ? valor : -valor;
   salvarUsuarios(usuarios);
+
+  let movimentacoes = carregarMovimentacoes();
+  movimentacoes.push({
+    email,
+    operacao,
+    valor,
+    data: new Date().toISOString()
+  });
+  salvarMovimentacoes(movimentacoes);
+
   res.json({ ok: true, novoSaldo: usuario.saldo, msg: "Operação realizada com sucesso!" });
+});
+
+const movimentacoesPath = path.join(__dirname, "movimentacoes.json");
+
+function carregarMovimentacoes() {
+  if (!fs.existsSync(movimentacoesPath)) fs.writeFileSync(movimentacoesPath, "[]", "utf8");
+  return JSON.parse(fs.readFileSync(movimentacoesPath, "utf8"));
+}
+
+function salvarMovimentacoes(movimentacoes) {
+  fs.writeFileSync(movimentacoesPath, JSON.stringify(movimentacoes, null, 2), "utf8");
+}
+
+app.get("/api/relatorio-financeiro", (req, res) => {
+  const movimentacoes = carregarMovimentacoes();
+
+  let totalDepositado = 0;
+  let totalSacado = 0;
+
+  movimentacoes.forEach(mov => {
+    if (mov.operacao === "depositar") totalDepositado += mov.valor;
+    else if (mov.operacao === "sacar") totalSacado += mov.valor;
+  });
+
+  res.json({ totalDepositado, totalSacado, movimentacoes });
 });
 
 // -------------------- JOGOS --------------------
@@ -203,5 +234,4 @@ app.get("/", (req, res) => {
 app.use(express.static("public"));
 app.use("/lib", express.static(path.join(__dirname, "lib")));
 
-// -------------------- SERVIDOR --------------------
 app.listen(3000, () => console.log("Servidor rodando na porta 3000"));
