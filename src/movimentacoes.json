@@ -16,5 +16,29 @@
     "operacao": "sacar",
     "valor": 300,
     "data": "2025-09-16T03:14:51.222Z"
+  },
+  {
+    "email": "damarys@gmail.com",
+    "operacao": "depositar",
+    "valor": 444,
+    "data": "2025-09-16T17:32:59.969Z"
+  },
+  {
+    "email": "damarys@gmail.com",
+    "operacao": "depositar",
+    "valor": 5000,
+    "data": "2025-09-16T17:33:27.533Z"
+  },
+  {
+    "email": "lucas@gmail.com",
+    "operacao": "depositar",
+    "valor": 100,
+    "data": "2025-09-16T18:16:18.612Z"
+  },
+  {
+    "email": "lucas@gmail.com",
+    "operacao": "depositar",
+    "valor": 10,
+    "data": "2025-09-16T18:32:54.370Z"
   }
 ]

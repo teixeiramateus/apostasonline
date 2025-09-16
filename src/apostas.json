@@ -98,5 +98,75 @@
     "tipo": "Múltipla",
     "valor": 36,
     "resultado": "sucesso"
+  },
+  {
+    "id": 7,
+    "apostador": "damarys@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "1",
+        "odd": 2,
+        "pick": "Vasco"
+      },
+      {
+        "jogoId": "2",
+        "odd": 1.2,
+        "pick": "Cruzeiro"
+      }
+    ],
+    "oddTotal": "2.40",
+    "tipo": "Múltipla",
+    "valor": 5000,
+    "resultado": "sucesso"
+  },
+  {
+    "id": 8,
+    "apostador": "lucas@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "9",
+        "odd": 2,
+        "pick": "Empate"
+      }
+    ],
+    "oddTotal": "2.00",
+    "tipo": "Simples",
+    "valor": 50,
+    "resultado": "indefinido"
+  },
+  {
+    "id": 9,
+    "apostador": "lucas@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "9",
+        "odd": 3,
+        "pick": "Mirassol"
+      }
+    ],
+    "oddTotal": "3.00",
+    "tipo": "Simples",
+    "valor": 10,
+    "resultado": "indefinido"
+  },
+  {
+    "id": 10,
+    "apostador": "lucas@gmail.com",
+    "apostasSelecionadas": [
+      {
+        "jogoId": "9",
+        "odd": 3,
+        "pick": "Mirassol"
+      },
+      {
+        "jogoId": "11",
+        "odd": 2,
+        "pick": "Cruzeiro"
+      }
+    ],
+    "oddTotal": "6.00",
+    "tipo": "Múltipla",
+    "valor": 20,
+    "resultado": "indefinido"
   }
 ]

@@ -33,5 +33,19 @@
     "senha": "Teste05",
     "tipo": "default",
     "saldo": 0
+  },
+  {
+    "nome": "damarys",
+    "email": "damarys@gmail.com",
+    "senha": "D23032009",
+    "tipo": "default",
+    "saldo": 12944
+  },
+  {
+    "nome": "lucas",
+    "email": "lucas@gmail.com",
+    "senha": "Lucasfelipe60",
+    "tipo": "default",
+    "saldo": 30
   }
 ]
